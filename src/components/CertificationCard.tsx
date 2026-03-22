@@ -21,8 +21,6 @@ interface CertificationCardProps {
   viewMode: 'grid' | 'list';
   bookmarks: string[];
   toggleBookmark: (id: string) => void;
-  activeShareId: string | null;
-  setActiveShareId: (id: string | null) => void;
   shareOnTwitter: (title: string, link: string) => void;
   shareOnLinkedIn: (link: string) => void;
   copyToClipboard: (id: string, link: string) => void;
@@ -34,8 +32,6 @@ const CertificationCard = memo(({
   viewMode, 
   bookmarks, 
   toggleBookmark, 
-  activeShareId, 
-  setActiveShareId, 
   shareOnTwitter, 
   shareOnLinkedIn, 
   copyToClipboard, 
@@ -82,67 +78,32 @@ const CertificationCard = memo(({
               )}
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <div className="relative">
-              <button 
-                onClick={() => setActiveShareId(activeShareId === cert.id ? null : cert.id)}
-                className={`p-1.5 rounded-full transition-colors ${activeShareId === cert.id ? 'bg-blue-50 dark:bg-blue-900/20 text-[#007BFF]' : 'text-gray-400 dark:text-gray-500 hover:text-[#007BFF] hover:bg-blue-50 dark:hover:bg-blue-900/20'}`}
-                title="Share"
-                aria-label={`Share ${cert.title}`}
-                aria-expanded={activeShareId === cert.id}
-              >
-                <Share2 size={18} />
-              </button>
-              
-              <AnimatePresence>
-                {activeShareId === cert.id && (
-                  <motion.div 
-                    initial={{ opacity: 0, scale: 0.9, y: 10 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.9, y: 10 }}
-                    className="absolute right-0 top-full mt-2 bg-white dark:bg-[#1A1A1A] border border-black/10 dark:border-white/10 rounded-2xl shadow-2xl z-20 p-2 flex flex-col gap-1 min-w-[140px]"
-                    role="menu"
-                  >
-                    <button 
-                      onClick={() => {
-                        shareOnTwitter(cert.title, cert.link);
-                        setActiveShareId(null);
-                      }}
-                      className="flex items-center gap-2 px-3 py-2 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-xl text-xs font-bold text-gray-700 dark:text-gray-300 hover:text-[#007BFF] transition-colors"
-                      aria-label="Share on Twitter"
-                      role="menuitem"
-                    >
-                      <Twitter size={14} />
-                      Twitter
-                    </button>
-                    <button 
-                      onClick={() => {
-                        shareOnLinkedIn(cert.link);
-                        setActiveShareId(null);
-                      }}
-                      className="flex items-center gap-2 px-3 py-2 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-xl text-xs font-bold text-gray-700 dark:text-gray-300 hover:text-[#007BFF] transition-colors"
-                      aria-label="Share on LinkedIn"
-                      role="menuitem"
-                    >
-                      <Linkedin size={14} />
-                      LinkedIn
-                    </button>
-                    <button 
-                      onClick={() => {
-                        copyToClipboard(cert.id, cert.link);
-                        setActiveShareId(null);
-                      }}
-                      className="flex items-center gap-2 px-3 py-2 hover:bg-blue-50 dark:hover:bg-blue-900/20 rounded-xl text-xs font-bold text-gray-700 dark:text-gray-300 hover:text-[#007BFF] transition-colors"
-                      aria-label="Copy certification link"
-                      role="menuitem"
-                    >
-                      {copiedId === cert.id ? <Check size={14} className="text-emerald-700 dark:text-emerald-400" /> : <LinkIcon size={14} />}
-                      {copiedId === cert.id ? 'Copied!' : 'Copy Link'}
-                    </button>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
+          <div className="flex items-center gap-1.5">
+            <button 
+              onClick={() => shareOnTwitter(cert.title, cert.link)}
+              className="p-1.5 rounded-full text-gray-400 dark:text-gray-500 hover:text-[#1DA1F2] hover:bg-[#1DA1F2]/10 transition-colors"
+              title="Share on Twitter"
+              aria-label={`Share ${cert.title} on Twitter`}
+            >
+              <Twitter size={16} />
+            </button>
+            <button 
+              onClick={() => shareOnLinkedIn(cert.link)}
+              className="p-1.5 rounded-full text-gray-400 dark:text-gray-500 hover:text-[#0A66C2] hover:bg-[#0A66C2]/10 transition-colors"
+              title="Share on LinkedIn"
+              aria-label={`Share ${cert.title} on LinkedIn`}
+            >
+              <Linkedin size={16} />
+            </button>
+            <button 
+              onClick={() => copyToClipboard(cert.id, cert.link)}
+              className="p-1.5 rounded-full text-gray-400 dark:text-gray-500 hover:text-[#007BFF] hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
+              title="Copy Link"
+              aria-label={`Copy link for ${cert.title}`}
+            >
+              {copiedId === cert.id ? <Check size={16} className="text-emerald-700 dark:text-emerald-400" /> : <LinkIcon size={16} />}
+            </button>
+            <div className="w-px h-4 bg-black/5 dark:bg-white/5 mx-1"></div>
             <button 
               onClick={() => toggleBookmark(cert.id)}
               className="p-1.5 rounded-full text-gray-400 dark:text-gray-500 hover:text-[#007BFF] hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"

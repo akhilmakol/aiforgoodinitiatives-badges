@@ -51,7 +51,6 @@ export default function App() {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [bookmarks, setBookmarks] = useState<string[]>([]);
   const [showFilters, setShowFilters] = useState(false);
-  const [activeShareId, setActiveShareId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [visibleCount, setVisibleCount] = useState(12); // Lazy loading initial count
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
@@ -445,6 +444,49 @@ export default function App() {
                                   {idx + 1}
                                 </div>
                                 <span className="text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-gray-500">{cert.provider}</span>
+                                
+                                <div className="ml-auto flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                  <button 
+                                    onClick={(e) => {
+                                      e.preventDefault();
+                                      shareOnTwitter(cert.title, cert.link);
+                                    }}
+                                    className="p-1.5 rounded-full text-gray-400 dark:text-gray-500 hover:text-[#1DA1F2] hover:bg-[#1DA1F2]/10 transition-colors"
+                                    title="Share on Twitter"
+                                  >
+                                    <Twitter size={14} />
+                                  </button>
+                                  <button 
+                                    onClick={(e) => {
+                                      e.preventDefault();
+                                      shareOnLinkedIn(cert.link);
+                                    }}
+                                    className="p-1.5 rounded-full text-gray-400 dark:text-gray-500 hover:text-[#0A66C2] hover:bg-[#0A66C2]/10 transition-colors"
+                                    title="Share on LinkedIn"
+                                  >
+                                    <Linkedin size={14} />
+                                  </button>
+                                  <button 
+                                    onClick={(e) => {
+                                      e.preventDefault();
+                                      copyToClipboard(cert.id, cert.link);
+                                    }}
+                                    className="p-1.5 rounded-full text-gray-400 dark:text-gray-500 hover:text-[#007BFF] hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
+                                    title="Copy Link"
+                                  >
+                                    {copiedId === cert.id ? <Check size={14} className="text-emerald-700 dark:text-emerald-400" /> : <LinkIcon size={14} />}
+                                  </button>
+                                  <div className="w-px h-3 bg-black/5 dark:bg-white/5 mx-0.5"></div>
+                                  <button 
+                                    onClick={(e) => {
+                                      e.preventDefault();
+                                      toggleBookmark(cert.id);
+                                    }}
+                                    className="p-1.5 rounded-full text-gray-400 dark:text-gray-500 hover:text-[#007BFF] hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
+                                  >
+                                    {bookmarks.includes(cert.id) ? <BookmarkCheck size={16} className="text-[#007BFF]" /> : <Bookmark size={16} />}
+                                  </button>
+                                </div>
                               </div>
                               <h5 className="font-bold mb-2 group-hover:text-[#007BFF] transition-colors dark:text-white">{cert.title}</h5>
                               <p className="text-xs text-gray-500 dark:text-gray-400 line-clamp-2 mb-4">{cert.description}</p>
@@ -495,8 +537,50 @@ export default function App() {
                             <div className="px-3 py-1 bg-emerald-400 text-emerald-950 rounded-full text-[10px] font-black uppercase tracking-widest">
                               Free
                             </div>
+                            <div className="ml-auto flex items-center gap-2">
+                              <button 
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  shareOnTwitter(cert.title, cert.link);
+                                }}
+                                className="p-2 rounded-full text-white/70 hover:text-white hover:bg-white/20 transition-colors"
+                                title="Share on Twitter"
+                              >
+                                <Twitter size={18} />
+                              </button>
+                              <button 
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  shareOnLinkedIn(cert.link);
+                                }}
+                                className="p-2 rounded-full text-white/70 hover:text-white hover:bg-white/20 transition-colors"
+                                title="Share on LinkedIn"
+                              >
+                                <Linkedin size={18} />
+                              </button>
+                              <button 
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  copyToClipboard(cert.id, cert.link);
+                                }}
+                                className="p-2 rounded-full text-white/70 hover:text-white hover:bg-white/20 transition-colors"
+                                title="Copy Link"
+                              >
+                                {copiedId === cert.id ? <Check size={18} className="text-emerald-400" /> : <LinkIcon size={18} />}
+                              </button>
+                              <div className="w-px h-4 bg-white/20 mx-1"></div>
+                              <button 
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  toggleBookmark(cert.id);
+                                }}
+                                className="p-2 rounded-full text-white/70 hover:text-white hover:bg-white/20 transition-colors"
+                              >
+                                {bookmarks.includes(cert.id) ? <BookmarkCheck size={20} className="text-white" /> : <Bookmark size={20} />}
+                              </button>
+                            </div>
                           </div>
-                          <h4 className="text-3xl font-black mb-3 leading-tight">{cert.title}</h4>
+                            <h4 className="text-3xl font-black mb-3 leading-tight">{cert.title}</h4>
                           <p className="text-blue-100 mb-6 line-clamp-2 text-sm font-medium opacity-90">
                             {cert.description}
                           </p>
@@ -537,8 +621,6 @@ export default function App() {
                             viewMode={viewMode}
                             bookmarks={bookmarks}
                             toggleBookmark={toggleBookmark}
-                            activeShareId={activeShareId}
-                            setActiveShareId={setActiveShareId}
                             shareOnTwitter={shareOnTwitter}
                             shareOnLinkedIn={shareOnLinkedIn}
                             copyToClipboard={copyToClipboard}
