@@ -23,6 +23,5 @@ export interface FilterState {
   level: Level | 'All';
   provider: string | 'All';
   category: string | 'All';
-  ethics: string | 'All';
   durationCategory: 'All' | 'Short' | 'Medium' | 'Long';
 }

@@ -2,13 +2,12 @@ import { Certification, Level } from './types';
 
 const PROVIDER_LOGOS: Record<string, string> = {
   'Google Cloud': 'https://www.gstatic.com/images/branding/product/2x/googleg_48dp.png',
-  'IBM': 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/IBM_logo.svg/512px-IBM_logo.svg.png',
+  'IBM': 'https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg',
   'DeepLearning.AI': 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTAgNTAiPjxwYXRoIGZpbGw9IiNGRjUwNTAiIGQ9Ik0yNSAwQzExLjIgMCAwIDExLjIgMCAyNXMxMS4yIDI1IDI1IDI1IDI1LTExLjIgMjUtMjVTMzguOCAwIDI1IDB6bTAtNDBDMTYuNyA0MCAxMCAzMy4zIDEwIDI1czYuNy0xNSAxNS0xNSAxNSAxNSAxNSAxNS02LjcgMTUtMTUgMTV6bTAtMjVjLTUuNSAwLTEwIDQuNS0xMCAxMHM0LjUgMTAgMTAgMTAgMTAtNC41IDEwLTEwLTQuNS0xMC0xMC0xMHoiLz48dGV4dCB4PSI2MCIgeT0iMzUiIGZpbGw9IiNGRjUwNTAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9ImJvbGQiPkRlZXBMZWFybmluZy5BSTwvdGV4dD48L3N2Zz4=',
-  'Microsoft': 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Microsoft_logo.svg/512px-Microsoft_logo.svg.png',
-  'AWS': 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Amazon_Web_Services_Logo.svg/512px-Amazon_Web_Services_Logo.svg.png',
-  'Harvard University': 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Harvard_University_logo.svg/512px-Harvard_University_logo.svg.png',
-  'Kaggle': 'https://www.vectorlogo.zone/logos/kaggle/kaggle-icon.svg',
-  'Anthropic': 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Anthropic_logo.svg/512px-Anthropic_logo.svg.png'
+  'Microsoft': 'https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg',
+  'AWS': 'https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg',
+  'Harvard University': 'https://upload.wikimedia.org/wikipedia/commons/7/70/Harvard_University_logo.svg',
+  'Kaggle': 'https://www.vectorlogo.zone/logos/kaggle/kaggle-icon.svg'
 };
 
 export const certifications: Certification[] = [
@@ -832,89 +831,6 @@ export const certifications: Certification[] = [
     tags: ['LLM', 'Agents', 'Advanced'],
     isFree: true,
     logo: PROVIDER_LOGOS['DeepLearning.AI']
-  },
-  // ==========================================
-  // ANTHROPIC / CLAUDE AI (New Section)
-  // ==========================================
-  {
-    id: 'anthropic-claude-intro',
-    title: 'Introduction to Claude AI',
-    provider: 'Anthropic',
-    level: 'Foundational',
-    duration: '1 hour',
-    durationHours: 1,
-    language: ['English'],
-    link: 'https://docs.anthropic.com/en/docs/intro-to-claude',
-    accreditation: 'Anthropic Documentation',
-    description: 'Learn the basics of Claude, Anthropic\'s family of large language models.',
-    category: 'Generative AI',
-    tags: ['Claude', 'Anthropic', 'Intro'],
-    isFree: true,
-    logo: PROVIDER_LOGOS['Anthropic']
-  },
-  {
-    id: 'anthropic-prompt-engineering',
-    title: 'Prompt Engineering with Claude',
-    provider: 'Anthropic',
-    level: 'Intermediate',
-    duration: '2 hours',
-    durationHours: 2,
-    language: ['English'],
-    link: 'https://docs.anthropic.com/en/docs/prompt-engineering',
-    accreditation: 'Anthropic Developers',
-    description: 'Master prompt engineering techniques specifically for Claude models.',
-    category: 'Prompt Engineering',
-    tags: ['Claude', 'Anthropic', 'Prompting'],
-    isFree: true,
-    logo: PROVIDER_LOGOS['Anthropic']
-  },
-  {
-    id: 'anthropic-claude-3-family',
-    title: 'Claude 3 Model Family Overview',
-    provider: 'Anthropic',
-    level: 'Foundational',
-    duration: '1 hour',
-    durationHours: 1,
-    language: ['English'],
-    link: 'https://www.anthropic.com/news/claude-3-family',
-    accreditation: 'Anthropic News',
-    description: 'Understand the capabilities and differences between Claude 3 Haiku, Sonnet, and Opus.',
-    category: 'Generative AI',
-    tags: ['Claude 3', 'Anthropic', 'Models'],
-    isFree: true,
-    logo: PROVIDER_LOGOS['Anthropic']
-  },
-  {
-    id: 'anthropic-tool-use',
-    title: 'Advanced Tool Use with Claude',
-    provider: 'Anthropic',
-    level: 'Advanced',
-    duration: '3 hours',
-    durationHours: 3,
-    language: ['English'],
-    link: 'https://docs.anthropic.com/en/docs/tool-use',
-    accreditation: 'Anthropic Developers',
-    description: 'Learn how to integrate Claude with external tools and APIs for complex workflows.',
-    category: 'AI Engineering',
-    tags: ['Claude', 'Anthropic', 'Tool Use'],
-    isFree: true,
-    logo: PROVIDER_LOGOS['Anthropic']
-  },
-  {
-    id: 'anthropic-bedrock-claude',
-    title: 'Building with Claude on Amazon Bedrock',
-    provider: 'Anthropic',
-    level: 'Intermediate',
-    duration: '4 hours',
-    durationHours: 4,
-    language: ['English'],
-    link: 'https://aws.amazon.com/bedrock/claude/',
-    accreditation: 'AWS / Anthropic',
-    description: 'Learn how to deploy and build applications using Claude models on Amazon Bedrock.',
-    category: 'Cloud AI',
-    tags: ['Claude', 'AWS', 'Bedrock'],
-    isFree: true,
-    logo: PROVIDER_LOGOS['Anthropic']
   }
 ];
 
@@ -925,18 +841,8 @@ export const providers = [
   'Microsoft',
   'AWS',
   'Harvard University',
-  'Kaggle',
-  'Anthropic'
+  'Kaggle'
 ];
 
 export const categories = Array.from(new Set(certifications.map(c => c.category))).sort();
-export const ethicsCategories = Array.from(new Set(
-  certifications.flatMap(c => 
-    c.tags.filter(t => ['ethics', 'responsible', 'trustworthy', 'governance'].some(kw => t.toLowerCase().includes(kw)))
-  ).concat(
-    certifications
-      .filter(c => ['ethics', 'responsible', 'trustworthy', 'governance'].some(kw => c.category.toLowerCase().includes(kw)))
-      .map(c => c.category)
-  )
-)).sort();
 export const levels: Certification['level'][] = ['Foundational', 'Intermediate', 'Advanced'];

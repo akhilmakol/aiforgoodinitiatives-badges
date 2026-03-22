@@ -28,7 +28,7 @@ import {
   Moon
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { certifications, providers, levels, categories, ethicsCategories } from './data';
+import { certifications, providers, levels, categories } from './data';
 import { Certification, FilterState, Level } from './types';
 
 export default function App() {
@@ -37,7 +37,6 @@ export default function App() {
     level: 'All',
     provider: 'All',
     category: 'All',
-    ethics: 'All',
     durationCategory: 'All',
   });
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
@@ -104,9 +103,6 @@ export default function App() {
       const matchesLevel = filters.level === 'All' || cert.level === filters.level;
       const matchesProvider = filters.provider === 'All' || cert.provider === filters.provider;
       const matchesCategory = filters.category === 'All' || cert.category === filters.category;
-      const matchesEthics = filters.ethics === 'All' || 
-                           cert.category === filters.ethics || 
-                           cert.tags.includes(filters.ethics);
       
       let matchesDurationCategory = true;
       if (filters.durationCategory === 'Short') {
@@ -117,7 +113,7 @@ export default function App() {
         matchesDurationCategory = cert.durationHours > 20;
       }
       
-      return matchesSearch && matchesLevel && matchesProvider && matchesCategory && matchesEthics && matchesDurationCategory;
+      return matchesSearch && matchesLevel && matchesProvider && matchesCategory && matchesDurationCategory;
     });
   }, [filters]);
 
@@ -127,7 +123,6 @@ export default function App() {
       level: 'All',
       provider: 'All',
       category: 'All',
-      ethics: 'All',
       durationCategory: 'All',
     });
   };
@@ -243,7 +238,7 @@ export default function App() {
               exit={{ height: 0, opacity: 0 }}
               className="overflow-hidden mb-8"
             >
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 p-6 bg-white dark:bg-[#1A1A1A] border border-black/10 dark:border-white/10 rounded-3xl shadow-sm">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-6 bg-white dark:bg-[#1A1A1A] border border-black/10 dark:border-white/10 rounded-3xl shadow-sm">
                 <div className="space-y-2">
                   <label htmlFor="category-filter" className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">Category</label>
                   <select 
@@ -255,19 +250,6 @@ export default function App() {
                   >
                     <option value="All">All Categories</option>
                     {categories.map(c => <option key={c} value={c}>{c}</option>)}
-                  </select>
-                </div>
-                <div className="space-y-2">
-                  <label htmlFor="ethics-filter" className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">Ethics</label>
-                  <select 
-                    id="ethics-filter"
-                    className="w-full p-2.5 bg-[#F8F9FA] dark:bg-[#0A0A0A] border border-black/5 dark:border-white/5 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:text-white"
-                    value={filters.ethics}
-                    onChange={(e) => setFilters({ ...filters, ethics: e.target.value })}
-                    aria-label="Filter by ethics topics"
-                  >
-                    <option value="All">All Ethics</option>
-                    {ethicsCategories.map(e => <option key={e} value={e}>{e}</option>)}
                   </select>
                 </div>
                 <div className="space-y-2">
@@ -311,7 +293,7 @@ export default function App() {
                     <option value="Long">Long (&gt;20h)</option>
                   </select>
                 </div>
-                <div className="lg:col-span-5 flex justify-end pt-2">
+                <div className="lg:col-span-4 flex justify-end pt-2">
                   <button 
                     onClick={resetFilters}
                     className="text-sm text-gray-500 dark:text-gray-400 hover:text-[#007BFF] font-medium transition-colors"
