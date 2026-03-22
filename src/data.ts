@@ -28,6 +28,7 @@ export const certifications: Certification[] = [
     category: 'Generative AI',
     tags: ['GenAI', 'Cloud', 'Intro'],
     isFree: true,
+    trending: true,
     logo: PROVIDER_LOGOS['Google Cloud']
   },
   {
@@ -376,6 +377,7 @@ export const certifications: Certification[] = [
     category: 'Generative AI',
     tags: ['GenAI', 'Andrew Ng'],
     isFree: true,
+    trending: true,
     logo: PROVIDER_LOGOS['DeepLearning.AI']
   },
   {
@@ -438,6 +440,7 @@ export const certifications: Certification[] = [
     category: 'Cloud AI',
     tags: ['Azure', 'AI-900', 'Cloud'],
     isFree: true,
+    trending: true,
     logo: PROVIDER_LOGOS['Microsoft']
   },
   {

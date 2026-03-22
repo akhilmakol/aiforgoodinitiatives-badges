@@ -14,6 +14,7 @@ export interface Certification {
   category: string;
   tags: string[];
   isFree: boolean;
+  trending?: boolean;
   price?: string;
   logo?: string;
 }
